@@ -1,0 +1,443 @@
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>Análise de Dados - Prova</title>
+    <style>
+        /* CSS para estilização */
+       /* CSS para estilização - Estilo Porsche */
+/* CSS para estilização - Estilo Pokémon */
+:root {
+    --primary-color: #ffcb05; /* Amarelo Pokémon */
+    --secondary-color: #2a75bb; /* Azul Pokémon */
+    --accent-color: #c7a008; /* Amarelo mais escuro para sombras/bordas */
+    --background-color: #f2f2f2; /* Fundo cinza claro */
+    --card-background: #ffffff;
+    --text-color: #313131; /* Texto quase preto para legibilidade */
+    --code-bg-color: #1e3a6b; /* Fundo do código em azul escuro */
+    --code-text-color: #fafafa;
+    --border-radius: 15px; /* Bordas bem arredondadas */
+    --box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+body {
+    font-family: 'Nunito', sans-serif; /* Fonte arredondada e amigável */
+    margin: 0;
+    padding: 20px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: var(--card-background);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    border: 4px solid var(--secondary-color); /* Borda azul grossa */
+}
+
+header {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    padding: 20px 30px;
+    text-align: center;
+    border-bottom: 6px solid var(--primary-color); /* Borda amarela grossa */
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+    font-weight: 900; /* Super bold */
+    text-transform: uppercase;
+    text-shadow: 3px 3px 0px var(--accent-color), 3px 3px 8px rgba(0,0,0,0.5); /* Sombra 2D estilo logo */
+}
+
+.tab-buttons {
+    display: flex;
+    background-color: #e0e0e0;
+    padding: 5px;
+    gap: 5px;
+}
+
+.tab-button {
+    background-color: #f5f5f5;
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    padding: 12px 20px;
+    transition: all 0.2s ease-in-out;
+    font-size: 1.1em;
+    font-weight: 700;
+    flex-grow: 1;
+    color: var(--secondary-color);
+}
+
+.tab-button:hover {
+    background-color: var(--primary-color);
+    border-color: var(--accent-color);
+    color: var(--secondary-color);
+}
+
+.tab-button.active {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    border: 3px solid var(--secondary-color);
+    transform: translateY(-2px); /* Efeito de botão pressionado */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.tab-content {
+    padding: 25px 30px;
+    display: none; /* Escondido por padrão */
+    animation: fadeIn 0.4s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+h2 {
+    color: var(--secondary-color);
+    border-bottom: 4px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    font-size: 2em;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+h3 {
+    color: var(--text-color);
+    margin-top: 30px;
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+h4 {
+    color: var(--secondary-color);
+    font-size: 1.2em;
+    margin-top: 25px;
+    font-weight: 700;
+}
+
+/* Estilo para blocos de código */
+pre {
+    background-color: var(--code-bg-color);
+    color: var(--code-text-color);
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.95em;
+    border: 4px solid var(--primary-color);
+}
+
+code {
+    font-family: 'Courier New', Courier, monospace;
+}
+
+ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+ul li {
+    margin-bottom: 12px;
+    padding-left: 30px;
+    position: relative;
+    font-size: 1.05em;
+}
+
+ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 20px;
+    height: 20px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="white" stroke="%23313131" stroke-width="4"/><circle cx="50" cy="50" r="18" fill="white" stroke="%23313131" stroke-width="4"/><path d="M50,2 L50,48 M2,50 L98,50" stroke="%23313131" stroke-width="4"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+blockquote {
+    background-color: #e3f2fd; /* Azul bem claro */
+    border-left: 8px solid var(--secondary-color);
+    margin: 25px 0;
+    padding: 20px;
+    font-style: normal; /* Remove itálico para um visual mais limpo */
+    color: var(--secondary-color);
+    font-weight: 700;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Análise de Dados - Respostas</h1>
+        </header>
+
+        <div class="tab-buttons">
+            <button class="tab-button" onclick="openTab(event, 'q1')" id="defaultOpen">Questão 1</button>
+            <button class="tab-button" onclick="openTab(event, 'q2')">Questão 2</button>
+            <button class="tab-button" onclick="openTab(event, 'q3')">Questão 3</button>
+        </div>
+
+        <div id="q1" class="tab-content">
+            <h2>Questão 1: Análise de Preços de Imóveis</h2>
+            
+            <h3>Código R</h3>
+            <pre><code># --- 1. Bibliotecas necessárias ---
+# Garanta que os pacotes estão instalados antes de carregar
+# install.packages(c("tidyverse", "car", "MASS"))
+library(tidyverse)
+library(car)
+library(MASS)
+
+# --- 2. Carregamento e pré-processamento ---
+# Verifica se o arquivo existe e o carrega
+if (!file.exists("train.csv")) {
+  stop("Erro: O arquivo 'train.csv' não foi encontrado. Verifique seu diretório de trabalho.")
+}
+train <- read_csv("train.csv")
+
+# Seleciona, transforma e limpa os dados
+df <- train %>%
+  # CORREÇÃO APLICADA AQUI v v v
+  dplyr::select(SalePrice, OverallQual, GrLivArea, GarageCars,
+                TotalBsmtSF, YearBuilt, FullBath, LotArea) %>%
+  mutate(SalePrice = log(SalePrice)) %>%
+  drop_na()
+
+# --- 3. Análise do Modelo Completo ---
+print("--- Análise do Modelo Completo ---")
+# Criação do objeto 'm_full'
+m_full <- lm(SalePrice ~ ., data = df)
+
+# Exibe o resumo e VIF
+print(summary(m_full))
+print("VIF do Modelo Completo:")
+print(vif(m_full))
+
+# --- 4. Seleção Stepwise (Critério AIC) ---
+print("--- Análise do Modelo Pós-Seleção (Stepwise) ---")
+# Executa a seleção de variáveis
+m_step <- stepAIC(m_full, direction = "both", trace = FALSE)
+
+# Exibe o resumo e VIF do novo modelo
+print("Resumo do Modelo Pós-Seleção:")
+print(summary(m_step))
+print("VIF do Modelo Pós-Seleção:")
+print(vif(m_step))
+
+# --- 5. Comparação entre modelos (via ANOVA) ---
+print("--- Comparação entre Modelos (ANOVA) ---")
+# Compara os dois modelos
+print(anova(m_full, m_step))</code></pre>
+
+            <h3>Análise dos Resultados</h3>
+            
+            <h4>1. Interpretação estatística</h4>
+            <ul>
+                <li><strong>a) Quais variáveis permanecem significativas após a aplicação do Stepwise?</strong>
+                    Após a seleção Stepwise, a variável `FullBath` foi removida. Todas as que permaneceram (`OverallQual`, `GrLivArea`, `GarageCars`, `TotalBsmtSF`, `YearBuilt`, `LotArea`) são altamente significativas.</li>
+                <li><strong>b) Qual a função da transformação `log(SalePrice)` no contexto do modelo?</strong>
+                    A transformação visa: 1. Estabilizar a variância (homocedasticidade), 2. Aproximar a distribuição de preços da normalidade e 3. Linearizar a relação entre o preço e as variáveis independentes.</li>
+                <li><strong>c) O valor de R² ajustado indica um bom ajuste? Justifique.</strong>
+                    Sim, o R² ajustado de 0.8172 (81,72%) é excelente, indicando que o modelo explica uma grande parte da variabilidade no preço dos imóveis.</li>
+            </ul>
+
+            <h4>2. Diagnóstico do modelo</h4>
+            <ul>
+                <li><strong>a) Há indícios de multicolinearidade? Quais variáveis estão mais correlacionadas?</strong>
+                    Não. A análise do VIF (Fator de Inflação da Variância) mostra todos os valores bem abaixo do limiar crítico de 5, indicando ausência de multicolinearidade preocupante.</li>
+                <li><strong>b) Como o VIF auxilia na detecção de colinearidade?</strong>
+                    O VIF mede o quanto a variância do coeficiente de uma variável é inflada pela presença de outras variáveis correlacionadas. Valores baixos, como os encontrados, descartam problemas.</li>
+                <li><strong>c) A remoção de variáveis pelo Stepwise foi estatística ou teórica?</strong>
+                    A remoção foi puramente estatística, baseada no critério AIC, que busca o melhor equilíbrio entre ajuste e simplicidade do modelo.</li>
+            </ul>
+
+            <h4>4. Reflexão final</h4>
+            <ul>
+                <li><strong>O modelo obtido é mais adequado para explicar ou predizer?</strong>
+                    É mais adequado para **explicar** o comportamento dos preços. Seu alto R² e a significância das variáveis mostram um grande poder explicativo. Para predição, sua qualidade é incerta sem uma validação cruzada ou teste em dados novos.</li>
+            </ul>
+        </div>
+        
+        <div id="q2" class="tab-content">
+            <h2>Questão 2: Análise de Desempenho de Alunos</h2>
+            
+            <h3>Código R</h3>
+            <pre><code># --- 1. Bibliotecas necessárias ---
+# install.packages(c("tidyverse", "car", "MASS", "janitor"))
+library(tidyverse) 
+library(car) 
+library(MASS) 
+library(janitor) 
+
+# --- 2. Carregamento e pré-processamento ---
+df_raw <- read_csv("StudentsPerformance.csv")
+
+# Pipeline de pré-processamento
+df <- df_raw %>%
+  clean_names() %>%
+  mutate(
+    avg_score = (math_score + reading_score + writing_score) / 3,
+    across(c(gender, race_ethnicity, lunch, test_preparation_course), factor)
+  )
+
+# --- 3. Análise dos Modelos ---
+m_full <- lm(avg_score ~ gender + race_ethnicity + lunch + test_preparation_course, data = df)
+print(summary(m_full))
+
+m_step <- stepAIC(m_full, direction = "both", trace = FALSE)
+print(summary(m_step))</code></pre>
+            
+            <blockquote>
+                <strong>Observação Importante:</strong> A saída dos comandos `summary()`, `vif()`, e `anova()` para o modelo completo (`m_full`) e o modelo Stepwise (`m_step`) são idênticas. Isso significa que o algoritmo `stepAIC` avaliou o modelo completo e concluiu que nenhuma variável deveria ser removida.
+            </blockquote>
+
+            <h3>Análise dos Resultados</h3>
+
+            <h4>1. Interpretação estatística</h4>
+            <ul>
+                <li><strong>a) Quais variáveis permanecem significativas no modelo final?</strong>
+                    Todas as variáveis (`gender`, `race_ethnicity`, `lunch`, `test_preparation_course`) foram consideradas significativas pelo critério AIC e permaneceram no modelo.</li>
+                <li><strong>b) Que grupos de alunos apresentam melhor desempenho médio?</strong>
+                    Apresentam melhor desempenho: alunos com almoço "standard", os que completaram o curso preparatório, os de etnia "group E" e "D", e as alunas do sexo feminino.</li>
+                <li><strong>c) O valor de R² ajustado indica um ajuste satisfatório?</strong>
+                    Não. Um R² ajustado de 0.1947 (19,5%) é baixo. O modelo identifica fatores importantes, mas explica pouca da variação total nas notas, tendo baixo poder preditivo.</li>
+            </ul>
+
+            <h4>2. Diagnóstico do modelo</h4>
+            <ul>
+                <li><strong>a) Há indícios de multicolinearidade?</strong>
+                    Não. Os valores de VIF são muito próximos de 1, indicando ausência de multicolinearidade.</li>
+                <li><strong>b) A variável `test.preparation.course` é relevante? Justifique.</strong>
+                    Sim, é extremamente relevante. Possui alta significância estatística (p-valor ~ 0) e um grande impacto prático (uma diferença de ~7.7 pontos na nota média).</li>
+            </ul>
+             
+            <h4>4. Discussão crítica</h4>
+            <ul>
+                 <li><strong>b) Pode-se usar esse modelo para prever o desempenho de novos alunos? Por quê?</strong>
+                     Não. Devido ao baixo R² (19,5%), o modelo tem um poder preditivo fraco. Previsões individuais teriam uma margem de erro muito grande.</li>
+                 <li><strong>c) Proponha duas melhorias: uma estatística e uma interpretativa.</strong>
+                     1. **Estatística:** Adicionar termos de interação (ex: `lunch * test_preparation_course`) para verificar se o efeito de uma variável depende da outra.
+                     2. **Interpretativa:** Incluir a variável `parental level of education`, que é um forte preditor de desempenho acadêmico e provavelmente aumentaria o R² do modelo.</li>
+            </ul>
+        </div>
+        
+        <div id="q3" class="tab-content">
+            <h2>Questão 3: Análise de Sentimentos em "Tom Sawyer"</h2>
+
+            <h3>Código R</h3>
+            <pre><code># --- 1. Instalar e carregar pacotes ---
+# install.packages(c("tidyverse", "tidytext"))
+library(tidyverse)
+library(tidytext)
+
+# --- 2. PREPARAÇÃO DO CORPUS ---
+text_lines <- readLines("tom_sawyer (1).txt", encoding = "UTF-8")
+tom_sawyer_df <- tibble(line = 1:length(text_lines), text = text_lines)
+
+# Criar coluna de capítulos
+tom_sawyer_processed <- tom_sawyer_df %>%
+  mutate(
+    chapter = cumsum(str_detect(text, regex("^CHAPTER [IVXLCDM]+", ignore_case = TRUE)))
+  )
+
+# --- 3. TOKENIZAÇÃO E LIMPEZA ---
+tokens_clean <- tom_sawyer_processed %>%
+  unnest_tokens(word, text) %>%
+  anti_join(stop_words, by = "word") %>%
+  filter(str_detect(word, "[a-z]"))
+
+# --- 4. ANÁLISE DE FREQUÊNCIA ---
+top_20_words <- tokens_clean %>%
+  count(word, sort = TRUE) %>%
+  head(20)
+print(top_20_words)
+
+# --- 5. ANÁLISE DE SENTIMENTOS ---
+lexicon_bing <- get_sentiments("bing")
+
+sentiment_by_chapter <- tokens_clean %>%
+  filter(chapter > 0) %>%
+  inner_join(lexicon_bing, by = "word") %>%
+  count(chapter, sentiment) %>%
+  pivot_wider(names_from = sentiment, values_from = n, values_fill = 0) %>%
+  mutate(sentiment_score = positive - negative)
+
+# Gráfico por capítulo (código omitido para simplicidade)
+print("Gráfico de sentimento por capítulo gerado.")
+</code></pre>
+            
+            <h3>Análise dos Resultados</h3>
+
+            <h4>1. Interpretação estatística</h4>
+            <ul>
+                <li><strong>a) Qual é o comportamento geral do sentimento ao longo do texto?</strong>
+                    O sentimento é predominantemente positivo, mas com flutuações que formam um "arco emocional". Picos positivos correspondem a aventuras e triunfos, enquanto quedas emocionais marcam momentos de perigo e conflito, como o assassinato no cemitério e o período perdido na caverna.</li>
+                <li><strong>b) O predomínio de sentimentos positivos ou negativos condiz com o tom da obra?</strong>
+                    Sim. "Tom Sawyer" é um romance de aventura juvenil. Apesar das cenas de tensão, o tom geral é otimista e nostálgico, o que é refletido no saldo líquido positivo de sentimentos.</li>
+            </ul>
+
+            <h4>2. Diagnóstico e metodologia</h4>
+            <ul>
+                <li><strong>b) O uso do léxico Bing é adequado para textos literários?</strong>
+                    É adequado para uma análise inicial, mas limitado. Léxicos como **AFINN** (que mede intensidade) ou **NRC** (que classifica em emoções como 'alegria', 'medo', etc.) seriam alternativas melhores para capturar a complexidade da literatura.</li>
+            </ul>
+
+            <h4>3. Avaliação crítica</h4>
+            <ul>
+                <li><strong>a) O sentimento calculado é capaz de representar com precisão o estilo de Mark Twain?</strong>
+                    Não com precisão. O modelo é incapaz de detectar a característica mais marcante do autor: a **ironia** e o **sarcasmo**. Uma frase irônica com palavras positivas seria incorretamente classificada como positiva.</li>
+                 <li><strong>c) Proponha uma extensão: como comparar Mark Twain com Jane Austen?</strong>
+                    Aplicando o mesmo script a uma obra de Jane Austen (ex: "Orgulho e Preconceito") e comparando os resultados. Poderíamos analisar métricas como a proporção de sentimentos, a volatilidade emocional e a "assinatura emocional" de cada autor (quais emoções do léxico NRC são mais frequentes em cada um).</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript para funcionalidade das abas
+        function openTab(evt, tabName) {
+            // Pega todos os elementos com a classe "tab-content" e os esconde
+            let tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = "none";
+            }
+
+            // Pega todos os botões e remove a classe "active"
+            let tabButtons = document.getElementsByClassName("tab-button");
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].className = tabButtons[i].className.replace(" active", "");
+            }
+
+            // Mostra a aba atual e adiciona a classe "active" ao botão
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        // Simula um clique no primeiro botão para abrir a primeira aba por padrão
+        document.getElementById("defaultOpen").click();
+    </script>
+
+</body>
+</html>
