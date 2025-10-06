@@ -277,7 +277,7 @@ print(anova(m_full, m_step))</code></pre>
             <h4>4. Reflexão final</h4>
             <ul>
                 <li><strong>O modelo obtido é mais adequado para explicar ou predizer?</strong>
-                    É mais adequado para **explicar** o comportamento dos preços. Seu alto R² e a significância das variáveis mostram um grande poder explicativo. Para predição, sua qualidade é incerta sem uma validação cruzada ou teste em dados novos.</li>
+                    É mais adequado para "explicar" o comportamento dos preços. Seu alto R² e a significância das variáveis mostram um grande poder explicativo. Para predição, sua qualidade é incerta sem uma validação cruzada ou teste em dados novos.</li>
             </ul>
         </div>
         
@@ -339,8 +339,8 @@ print(summary(m_step))</code></pre>
                  <li><strong>b) Pode-se usar esse modelo para prever o desempenho de novos alunos? Por quê?</strong>
                      Não. Devido ao baixo R² (19,5%), o modelo tem um poder preditivo fraco. Previsões individuais teriam uma margem de erro muito grande.</li>
                  <li><strong>c) Proponha duas melhorias: uma estatística e uma interpretativa.</strong>
-                     1. **Estatística:** Adicionar termos de interação (ex: `lunch * test_preparation_course`) para verificar se o efeito de uma variável depende da outra.
-                     2. **Interpretativa:** Incluir a variável `parental level of education`, que é um forte preditor de desempenho acadêmico e provavelmente aumentaria o R² do modelo.</li>
+                     1. Estatística: Adicionar termos de interação (ex: `lunch * test_preparation_course`) para verificar se o efeito de uma variável depende da outra.
+                     2. Interpretativa: Incluir a variável `parental level of education`, que é um forte preditor de desempenho acadêmico e provavelmente aumentaria o R² do modelo.</li>
             </ul>
         </div>
         
@@ -408,7 +408,7 @@ print("Gráfico de sentimento por capítulo gerado.")
             <h4>3. Avaliação crítica</h4>
             <ul>
                 <li><strong>a) O sentimento calculado é capaz de representar com precisão o estilo de Mark Twain?</strong>
-                    Não com precisão. O modelo é incapaz de detectar a característica mais marcante do autor: a **ironia** e o **sarcasmo**. Uma frase irônica com palavras positivas seria incorretamente classificada como positiva.</li>
+                    Não com precisão. O modelo é incapaz de detectar a característica mais marcante do autor: a "ironia" e o "sarcasmo". Uma frase irônica com palavras positivas seria incorretamente classificada como positiva.</li>
                  <li><strong>c) Proponha uma extensão: como comparar Mark Twain com Jane Austen?</strong>
                     Aplicando o mesmo script a uma obra de Jane Austen (ex: "Orgulho e Preconceito") e comparando os resultados. Poderíamos analisar métricas como a proporção de sentimentos, a volatilidade emocional e a "assinatura emocional" de cada autor (quais emoções do léxico NRC são mais frequentes em cada um).</li>
             </ul>
